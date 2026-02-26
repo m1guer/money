@@ -1,65 +1,157 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
+import { Search } from "lucide-react";
+import { useState } from "react";
+import { Badge } from "@/components/ui/badge";
+import { Frame } from "@/components/ui/frame";
+import { Input } from "@/components/ui/input";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableFooter,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+import expenses from "@/data/expenses.json";
+
+type Expense = {
+  id: string;
+  source: string;
+  amount: number;
+  datetime: string;
+  category: string;
+};
+
+const categoryDot: Record<string, string> = {
+  Groceries: "bg-emerald-500",
+  Rent: "bg-red-500",
+  "Food Delivery": "bg-amber-500",
+  Electronics: "bg-blue-500",
+  Utilities: "bg-muted-foreground/64",
+  Streaming: "bg-blue-500",
+  Transportation: "bg-muted-foreground/64",
+  Clothing: "bg-amber-500",
+  Restaurant: "bg-amber-500",
+  Healthcare: "bg-red-500",
+  Education: "bg-blue-500",
+  Insurance: "bg-red-500",
+};
+
+function formatCurrency(value: number) {
+  return new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: "USD",
+  }).format(value);
+}
+
+function formatDatetime(datetime: string) {
+  return new Intl.DateTimeFormat("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+  }).format(new Date(datetime));
+}
+
+export default function Dashboard() {
+  const [search, setSearch] = useState("");
+
+  const filtered = (expenses as Expense[]).filter((expense) => {
+    const query = search.toLowerCase();
+    return (
+      expense.source.toLowerCase().includes(query) ||
+      expense.category.toLowerCase().includes(query) ||
+      expense.amount.toString().includes(query)
+    );
+  });
+
+  const total = filtered.reduce((sum, e) => sum + e.amount, 0);
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <div className="min-h-svh bg-background">
+      <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6">
+        <div className="mb-8 flex flex-col gap-1">
+          <h1 className="text-2xl font-semibold tracking-tight">Expenses</h1>
+          <p className="text-sm text-muted-foreground">
+            Track where your money goes.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+
+        <div className="mb-6">
+          <div className="relative max-w-sm">
+            <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+            <Input
+              type="search"
+              placeholder="Search by source, category, or amount..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              className="pl-9"
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+          </div>
         </div>
-      </main>
+
+        <Frame className="w-full">
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>Source</TableHead>
+                <TableHead>Category</TableHead>
+                <TableHead className="text-right">Amount</TableHead>
+                <TableHead className="text-right">Date</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {filtered.length === 0 ? (
+                <TableRow>
+                  <TableCell
+                    colSpan={4}
+                    className="h-24 text-center text-muted-foreground"
+                  >
+                    No expenses found.
+                  </TableCell>
+                </TableRow>
+              ) : (
+                filtered.map((expense) => (
+                  <TableRow key={expense.id}>
+                    <TableCell className="font-medium">
+                      {expense.source}
+                    </TableCell>
+                    <TableCell>
+                      <Badge variant="outline">
+                        <span
+                          aria-hidden="true"
+                          className={`size-1.5 rounded-full ${categoryDot[expense.category] ?? "bg-muted-foreground/64"}`}
+                        />
+                        {expense.category}
+                      </Badge>
+                    </TableCell>
+                    <TableCell className="text-right tabular-nums">
+                      {formatCurrency(expense.amount)}
+                    </TableCell>
+                    <TableCell className="text-right text-muted-foreground">
+                      {formatDatetime(expense.datetime)}
+                    </TableCell>
+                  </TableRow>
+                ))
+              )}
+            </TableBody>
+            <TableFooter>
+              <TableRow>
+                <TableCell colSpan={2}>Total</TableCell>
+                <TableCell className="text-right tabular-nums">
+                  {formatCurrency(total)}
+                </TableCell>
+                <TableCell className="text-right text-muted-foreground">
+                  {filtered.length} expenses
+                </TableCell>
+              </TableRow>
+            </TableFooter>
+          </Table>
+        </Frame>
+      </div>
     </div>
   );
 }

@@ -1,0 +1,107 @@
+[
+  {
+    "id": "1",
+    "source": "Nubank Credit Card",
+    "amount": 127.50,
+    "datetime": "2026-02-25T14:30:00",
+    "category": "Groceries"
+  },
+  {
+    "id": "2",
+    "source": "Pix Transfer",
+    "amount": 1200.00,
+    "datetime": "2026-02-24T09:15:00",
+    "category": "Rent"
+  },
+  {
+    "id": "3",
+    "source": "Nubank Debit Card",
+    "amount": 45.90,
+    "datetime": "2026-02-23T20:45:00",
+    "category": "Food Delivery"
+  },
+  {
+    "id": "4",
+    "source": "Inter Credit Card",
+    "amount": 299.99,
+    "datetime": "2026-02-22T16:00:00",
+    "category": "Electronics"
+  },
+  {
+    "id": "5",
+    "source": "Pix Transfer",
+    "amount": 80.00,
+    "datetime": "2026-02-21T11:30:00",
+    "category": "Utilities"
+  },
+  {
+    "id": "6",
+    "source": "Nubank Credit Card",
+    "amount": 32.00,
+    "datetime": "2026-02-20T19:20:00",
+    "category": "Streaming"
+  },
+  {
+    "id": "7",
+    "source": "Cash",
+    "amount": 15.00,
+    "datetime": "2026-02-19T08:00:00",
+    "category": "Transportation"
+  },
+  {
+    "id": "8",
+    "source": "Inter Debit Card",
+    "amount": 210.00,
+    "datetime": "2026-02-18T14:10:00",
+    "category": "Clothing"
+  },
+  {
+    "id": "9",
+    "source": "Nubank Credit Card",
+    "amount": 67.80,
+    "datetime": "2026-02-17T12:45:00",
+    "category": "Restaurant"
+  },
+  {
+    "id": "10",
+    "source": "Pix Transfer",
+    "amount": 150.00,
+    "datetime": "2026-02-16T10:00:00",
+    "category": "Healthcare"
+  },
+  {
+    "id": "11",
+    "source": "Nubank Credit Card",
+    "amount": 89.90,
+    "datetime": "2026-02-15T17:30:00",
+    "category": "Groceries"
+  },
+  {
+    "id": "12",
+    "source": "Cash",
+    "amount": 25.00,
+    "datetime": "2026-02-14T09:00:00",
+    "category": "Transportation"
+  },
+  {
+    "id": "13",
+    "source": "Inter Credit Card",
+    "amount": 450.00,
+    "datetime": "2026-02-13T15:20:00",
+    "category": "Education"
+  },
+  {
+    "id": "14",
+    "source": "Nubank Debit Card",
+    "amount": 38.50,
+    "datetime": "2026-02-12T21:00:00",
+    "category": "Food Delivery"
+  },
+  {
+    "id": "15",
+    "source": "Pix Transfer",
+    "amount": 600.00,
+    "datetime": "2026-02-11T08:30:00",
+    "category": "Insurance"
+  }
+]
